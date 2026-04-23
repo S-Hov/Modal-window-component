@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Modal demo</title>
+    <link rel="stylesheet" href="./modal.css">
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 40px;
+            font-family: Arial, sans-serif;
+            background: #f3f4f6;
+            color: #111827;
+        }
+
+        button {
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            padding: 10px 14px;
+            background: #ffffff;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #f9fafb;
+        }
+    </style>
+</head>
+<body>
+    <button type="button" data-modal-target="login-modal">
+        Open login modal
+    </button>
+
+    <button type="button" data-modal-target="delete-modal">
+        Open delete modal
+    </button>
+
+    <div class="modal" data-modal="login-modal" hidden aria-hidden="true">
+        <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="login-modal-title">
+            <button type="button" class="modal__close" data-modal-close aria-label="Close modal">&times;</button>
+
+            <div class="modal__header">
+                <h2 id="login-modal-title">Login</h2>
+            </div>
+
+            <div class="modal__body" data-js-modal-body>
+                Login form here
+            </div>
+
+            <div class="modal__footer">
+                <button type="button" data-modal-close>Cancel</button>
+                <button type="button">Submit</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" data-modal="delete-modal" hidden aria-hidden="true">
+        <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+            <button type="button" class="modal__close" data-modal-close aria-label="Close modal">&times;</button>
+
+            <div class="modal__header">
+                <h2 id="delete-modal-title">Delete item</h2>
+            </div>
+
+            <div class="modal__body">
+                Are you sure you want to delete this item?
+            </div>
+
+            <div class="modal__footer">
+                <button type="button" data-modal-close>No</button>
+                <button type="button">Yes, delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initModal } from './modal.js'
+
+        initModal()
+    </script>
+</body>
+</html>
